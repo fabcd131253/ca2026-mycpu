@@ -1,0 +1,37 @@
+{
+ "schema": 2,
+ "student": "NQ6144036",
+ "email": "NQ6144036@gs.ncku.edu.tw",
+ "head": "7b740595edf8a6103a1450e3fc5fe95148d18018",
+ "base": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala"
+ ],
+ "change_sha256": "5c27fc86f65824dbd9ab874eadd35a7c0dd75fe09f8c28ef3772832ba711bdf2",
+ "questions": [
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+   "line": 69,
+   "exercise": "1.4",
+   "quote": "  transfers             := branch_unit.io.taken && d.branch || d.jal || d.jalr",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "beq x0, x1, addr makes transfers be true if x0 === x1\nT1ExecuteSpec fails if this line is wrong because the core cannot jump/branch correctly"
+  },
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+   "line": 199,
+   "exercise": "1.10",
+   "quote": "      r.nextPc          := fetch.io.next_pc",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "this line simply get the next_pc value from fetch, if halt === 0.U then r.nextPc gets it.\nT1CpuSpec fails if this line is wrong because TrapRetire cannot get the correct next_pc value."
+  }
+ ],
+ "answered_at": "2026-12-19T19:45:01+0000"
+}
