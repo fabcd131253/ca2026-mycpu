@@ -66,7 +66,10 @@ class Execute(mutant: Option[String] = None) extends Module {
   // of the branches, and says which instruction raises an instruction-address-misaligned
   // exception and in which case ("Control Transfer Instructions"): `target_misaligned` is that
   // exception. An instruction that raises it passes control nowhere (bootcamp 5.4; handout §T1.3).
-  ?
+  transfers             := branch_unit.io.taken && d.branch || d.jal || d.jalr
+  io.redirect.valid     := transfers && !io.target_misaligned
+  io.redirect.bits      := Mux(d.jalr, Cat(alu.io.out(31,1), 0.U(1.W)), alu.io.out)
+  io.target_misaligned  := ((io.redirect.bits % 4.U) =/= 0.U) && transfers
 }
 
 object Execute {
