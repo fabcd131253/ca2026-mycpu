@@ -1,0 +1,2 @@
+From the actual execution with divider = 51, we got P = 127093, N = 232. P/N ~ 547.8. So with divider 51 we cannot observe that cycles > instret because 51*10 = 510 < 547. As a result, the FIFO never full.
+From the observation above, I'm going to take divider = 54 and divider = 55 as my second prediction. I predict that at divider = 54, the cycles is still the same as retired instructions. But at divider = 55, the cycles will be more than the retired instructions.
