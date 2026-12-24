@@ -1,0 +1,3 @@
+The result of Q2 with D = 51 got total cycles of **615,972**. 615972 is less than 639000 by 23028 cycles. It was because the first interrupt overlapped with `checksum`, the cycles 27000 a checksum costed was included in the counting before the first interruption was happened.
+
+Why is cosim is consistent with different D? It is because cosim only checks the record, and all numbers it'll get is from the hardware.
