@@ -69,9 +69,9 @@ class MemoryAccess extends Module {
   // lane, which is what makes its request a read (`riscv.MemReq`; bootcamp 2.8; handout §T1.4).
 
   // there must no offest when lw; the offest must not exceed 2 when lh
-  io.misaligned    := (io.load || io.store) && (offset % bytes =/= 0.U && bytes > 1.U)
-  lane_strobe      := VecInit(Mux(io.store, (((1.U << bytes) - 1.U) << offset)(3,0), 0.U).asBools)
-  lane_data        := (io.store_data.asUInt << offset * 8.U)(31,0).asTypeOf(Vec(4, UInt(8.W)))
+  io.misaligned := (io.load || io.store) && (offset % bytes =/= 0.U && bytes > 1.U)
+  lane_strobe   := VecInit(Mux(io.store, (((1.U << bytes) - 1.U) << offset)(3, 0), 0.U).asBools)
+  lane_data     := (io.store_data.asUInt << offset * 8.U)(31, 0).asTypeOf(Vec(4, UInt(8.W)))
 
   val extend = Module(new riscv.LoadExtend)
   extend.io.funct3 := io.funct3
@@ -90,11 +90,14 @@ class MemoryAccess extends Module {
   // access to make; see the note on stray requests above this class. `access`, `done` and
   // `access_data` are as the header of this class describes them; `access_data` is taken before
   // any sign extension (`TrapRetire` in common/Sim.scala; bootcamp 5.4; handout §T1.4, §T1.5).
-  io.access         := io.enable && (io.load || io.store) && !io.misaligned
-  io.dmem.req.valid := io.access
+  io.access         := (io.load || io.store) && !io.misaligned
+  io.dmem.req.valid := io.enable && io.access
   io.done           := Mux(io.access, io.dmem.resp.valid, 1.U)
-  io.access_data    := MuxCase(0.U(32.W), Seq(
-                       (io.enable && io.load)  -> ((read_bytes << (4.U - bytes) * 8.U)(31,0) >> (4.U - bytes) * 8.U),
-                       (io.enable && io.store) -> ((io.store_data.asUInt << (4.U - bytes) * 8.U)(31,0) >> (4.U - bytes) * 8.U)
-  ))
+  io.access_data    := MuxCase(
+    0.U(32.W),
+    Seq(
+      io.load  -> ((read_bytes << (4.U - bytes) * 8.U)(31, 0) >> (4.U - bytes) * 8.U),
+      io.store -> ((io.store_data.asUInt << (4.U - bytes) * 8.U)(31, 0) >> (4.U - bytes) * 8.U)
+    )
+  )
 }
