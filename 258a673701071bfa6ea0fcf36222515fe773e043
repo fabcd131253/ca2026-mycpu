@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "NQ6144036",
+ "email": "NQ6144036@gs.ncku.edu.tw",
+ "head": "258a673701071bfa6ea0fcf36222515fe773e043",
+ "base": "6e5e3395749aaac04c615dced1338d2fa423b948",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Stage.scala"
+ ],
+ "change_sha256": "9199aaab1cdd06834cd27c3877f13050ec02a7ec41d5be66e4848ae0be317f66",
+ "questions": [
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+   "line": 79,
+   "exercise": "4.2",
+   "quote": "  val forward_mem = reads(io.mem) && io.mem.late && io.mem.waits",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "This line gives a forward siganl which implies that ID stage needs the register value in MEM stage. But this signal actually implies the situation that the value CANNOT be forwraded, instead, ID stage needs to stall for cycles to wait for memory access. Without this line, instructions in ID stage won't wait for the value's been read from memory."
+  },
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+   "line": 98,
+   "exercise": "4.8",
+   "quote": "  when(flush) {",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "When flush, the newest pc has to be the one which branch has directed. If not, pc keeps getting the instrcution like ift a branch."
+  }
+ ],
+ "answered_at": "2026-12-25T08:32:54+0000"
+}
