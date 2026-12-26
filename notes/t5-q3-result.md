@@ -50,4 +50,4 @@ At cycle 561, `AWVALID`, `AWREADY`, `WVALID`, and `WREADY` were all high, which 
 
 At cycle 562, all valid and ready were all low, but `shell_3.io_device_req_valid = 1`. It means `MemPortSlave` sent the request to VGA, and VGA wrote `palette` at this cycle.
 
-At cycle 563, `BVALID` and `BREADY` (`BREADY` is always high) were high. It was from `MemPortSlave`. `sw` was commited at this cycle.
+At cycle 563, `BVALID` and `BREADY` (`BREADY` is always high) were high. It was from `MemPortSlave`. `sw` was committed at this cycle.
