@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "NQ6144036",
+ "email": "NQ6144036@gs.ncku.edu.tw",
+ "head": "b92819232b243be3358d5971cfd569eab5284e3d",
+ "base": "258a673701071bfa6ea0fcf36222515fe773e043",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala"
+ ],
+ "change_sha256": "f9078e508127f2dbcd032af886abe63da6174522ddce46535ef816b6eb23e38e",
+ "questions": [
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Vga.scala",
+   "line": 216,
+   "exercise": "5.7",
+   "quote": "  val fb_x    = h >> 2",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "It is the coordinate of the framebuffer. give value h = 20, which means at the height position 20 of a 640x480 resresolution display, fb_x get 20 / 4 = 5. If the line go wrong, the  display cannot get the right value of a pixel in a 160x120 display."
+  },
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+   "line": 88,
+   "exercise": "5.3",
+   "quote": "  io.master.r.valid     := r_active && (r_none || Mux1H(r_sel, io.slaves.map(_.r.valid)))",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This line decide when will the RVALID signal be sent. Slaves read it and give a correspond RREADY signal as a handshake."
+  }
+ ],
+ "answered_at": "2026-12-26T07:39:34+0000"
+}
